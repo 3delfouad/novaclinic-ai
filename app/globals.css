@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* NovaClinic design tokens */
+  --color-primary: #6d28d9;
+  --color-primary-foreground: #ffffff;
+  --color-primary-deep: #2e1065;
+  --color-primary-soft: #ede9fe;
+  --color-accent: #a78bfa;
+  --color-accent-soft: #f5f3ff;
+  --color-ink: #1e1b2e;
+  --color-ink-soft: #55516b;
+  --color-ink-faint: #8b87a0;
+  --color-line: #e7e5f2;
+  --color-surface: #ffffff;
+  --color-canvas: #faf9fd;
+  --color-status-danger: #dc2626;
+  --color-status-danger-soft: #fee2e2;
+  --color-status-warn: #d97706;
+  --color-status-warn-soft: #fef3c7;
+  --color-status-ok: #059669;
+  --color-status-ok-soft: #d1fae5;
+  --color-slot-open: #fff7ed;
+  --color-slot-open-border: #fdba74;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), var(--font-inter), sans-serif;
+
+  --radius-xl2: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgba(30, 27, 46, 0.05), 0 8px 24px -12px rgba(46, 16, 101, 0.12);
+  --shadow-pop: 0 4px 6px -2px rgba(30, 27, 46, 0.06), 0 16px 40px -16px rgba(46, 16, 101, 0.22);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic: switch whole UI font */
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Slot pulse: only the recovered-slot moment gets motion */
+@keyframes slot-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(167, 139, 250, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(167, 139, 250, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(167, 139, 250, 0);
+  }
+}
+.slot-pulse {
+  animation: slot-pulse 1.4s ease-out 1;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+
+@keyframes soft-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.soft-blink {
+  animation: soft-blink 1.6s ease-in-out infinite;
+}
+
+/* Typing dots */
+.typing-dot {
+  animation: typing 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+
+/* Scrollbars, subtle */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #d9d4ec transparent;
+}
